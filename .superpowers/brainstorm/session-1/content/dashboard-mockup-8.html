@@ -1,0 +1,248 @@
+<h2>Dashboard Design H: Combined - Panels + Details + Timeline</h2>
+<p class="subtitle">Draggable panels with activity timeline, detail view, and animated status borders</p>
+
+<div class="mockup">
+<div class="mockup-header">NEXUS Dashboard - Combined Ultimate Design</div>
+<div class="mockup-body" style="background: #0f172a; padding: 0; color: #e2e8f0; font-family: system-ui, sans-serif;">
+<style>
+@keyframes pulse-green { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); } 50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } }
+@keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); } 50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes fast-blink { 0%, 100% { opacity: 1; } 25% { opacity: 0.3; } 50% { opacity: 1; } 75% { opacity: 0.3; } }
+.running-border { animation: pulse-green 2s infinite; }
+.error-border { animation: pulse-red 0.8s infinite; }
+.status-blink { animation: blink 1.5s infinite; }
+.error-blink { animation: fast-blink 0.6s infinite; }
+</style>
+
+<!-- Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 1rem; background: #1e293b; border-bottom: 1px solid #334155;">
+<div style="display: flex; gap: 1rem; align-items: center;">
+<span style="font-weight: bold; font-size: 1.1rem;">NEXUS</span>
+<span style="background: #3b82f6; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.65rem;">v2.0</span>
+</div>
+<div style="display: flex; gap: 0.4rem; align-items: center;">
+<button style="background: #334155; border: none; color: #94a3b8; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem;">+ Panel</button>
+<button style="background: transparent; border: 1px solid #475569; color: #fbbf24; padding: 0.3rem 0.5rem; border-radius: 6px; font-size: 0.75rem;">🌙</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem;">+ Agent</button>
+</div>
+</div>
+
+<!-- Tabs -->
+<div style="display: flex; background: #1e293b; padding: 0 1rem; border-bottom: 1px solid #334155;">
+<div style="padding: 0.5rem 0.9rem; background: #0f172a; border-bottom: 2px solid #3b82f6; color: #3b82f6; font-size: 0.8rem; cursor: pointer;">Dashboard</div>
+<div style="padding: 0.5rem 0.9rem; color: #94a3b8; font-size: 0.8rem; cursor: pointer;">Agents</div>
+<div style="padding: 0.5rem 0.9rem; color: #94a3b8; font-size: 0.8rem; cursor: pointer;">Chat</div>
+<div style="padding: 0.5rem 0.9rem; color: #94a3b8; font-size: 0.8rem; cursor: pointer;">Knowledge Graph</div>
+<div style="padding: 0.5rem 0.9rem; color: #94a3b8; font-size: 0.8rem; cursor: pointer;">A2A <span style="background: #8b5cf6; padding: 0.1rem 0.3rem; border-radius: 999px; font-size: 0.6rem; margin-left: 0.15rem;">7</span></div>
+<div style="padding: 0.5rem 0.9rem; color: #94a3b8; font-size: 0.8rem; cursor: pointer;">Settings</div>
+</div>
+
+<!-- Main Workspace - 3 Column Layout -->
+<div style="display: grid; grid-template-columns: 280px 1fr 300px; gap: 0.6rem; padding: 0.6rem; height: 450px;">
+<!-- Left: Agent Status Panel -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; display: flex; flex-direction: column;">
+<div style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+<span style="font-weight: 600; font-size: 0.8rem;">Agents</span>
+<span style="color: #64748b; font-size: 0.65rem; cursor: pointer;">⋮</span>
+</div>
+<div style="padding: 0.5rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.4rem;">
+<!-- Running Agent -->
+<div style="background: #0f172a; border: 2px solid #10b981; border-radius: 8px; padding: 0.6rem; running-border;">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
+<div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; status-blink; box-shadow: 0 0 8px #10b981;"></div>
+<span style="font-size: 0.85rem; font-weight: 500;">Research Agent</span>
+</div>
+<div style="font-size: 0.7rem; color: #64748b;">gpt-4-turbo</div>
+<div style="font-size: 0.7rem; color: #10b981; margin-top: 0.2rem;">● Running • 2.3K tok</div>
+</div>
+<!-- Running Agent -->
+<div style="background: #0f172a; border: 2px solid #10b981; border-radius: 8px; padding: 0.6rem; running-border;">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
+<div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; status-blink; box-shadow: 0 0 8px #10b981;"></div>
+<span style="font-size: 0.85rem; font-weight: 500;">Code Assistant</span>
+</div>
+<div style="font-size: 0.7rem; color: #64748b;">claude-3-opus</div>
+<div style="font-size: 0.7rem; color: #10b981; margin-top: 0.2rem;">● Running • 8.4K tok</div>
+</div>
+<!-- Idle Agent -->
+<div style="background: #0f172a; border: 2px solid #fbbf24; border-radius: 8px; padding: 0.6rem;">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
+<div style="width: 10px; height: 10px; background: #fbbf24; border-radius: 50%;"></div>
+<span style="font-size: 0.85rem; font-weight: 500;">Summarizer</span>
+</div>
+<div style="font-size: 0.7rem; color: #64748b;">gpt-3.5-turbo</div>
+<div style="font-size: 0.7rem; color: #fbbf24; margin-top: 0.2rem;">○ Idle</div>
+</div>
+<!-- Error Agent - Fast Flashing -->
+<div style="background: #0f172a; border: 2px solid #ef4444; border-radius: 8px; padding: 0.6rem; error-border;">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
+<div style="width: 10px; height: 10px; background: #ef4444; border-radius: 50%; error-blink; box-shadow: 0 0 8px #ef4444;"></div>
+<span style="font-size: 0.85rem; font-weight: 500;">Data Processor</span>
+</div>
+<div style="font-size: 0.7rem; color: #64748b;">gpt-4</div>
+<div style="font-size: 0.7rem; color: #ef4444; margin-top: 0.2rem;">⚠ Rate limit</div>
+</div>
+<!-- Running Agent -->
+<div style="background: #0f172a; border: 2px solid #10b981; border-radius: 8px; padding: 0.6rem; running-border;">
+<div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
+<div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; status-blink; box-shadow: 0 0 8px #10b981;"></div>
+<span style="font-size: 0.85rem; font-weight: 500;">Writer Bot</span>
+</div>
+<div style="font-size: 0.7rem; color: #64748b;">claude-3-sonnet</div>
+<div style="font-size: 0.7rem; color: #10b981; margin-top: 0.2rem;">● Running • 4.2K tok</div>
+</div>
+</div>
+</div>
+
+<!-- Center: Activity Timeline -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; display: flex; flex-direction: column;">
+<div style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+<span style="font-weight: 600; font-size: 0.8rem;">Activity Timeline</span>
+<div style="display: flex; gap: 0.3rem;">
+<button style="background: #3b82f6; border: none; color: white; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.65rem;">All</button>
+<button style="background: #334155; border: none; color: #94a3b8; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.65rem;">Running</button>
+<button style="background: #334155; border: none; color: #94a3b8; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.65rem;">Errors</button>
+</div>
+</div>
+<div style="padding: 0.5rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.75rem;">
+<div style="display: flex; gap: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 6px; border-left: 3px solid #10b981;">
+<div style="color: #64748b; font-size: 0.65rem; min-width: 50px;">18:42:15</div>
+<div style="color: #3b82f6; min-width: 75px;">Research</div>
+<div style="flex: 1; color: #e2e8f0;">Searching web for "AI trends 2024"</div>
+<div style="color: #10b981;">●</div>
+</div>
+<div style="display: flex; gap: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 6px; border-left: 3px solid #10b981;">
+<div style="color: #64748b; font-size: 0.65rem; min-width: 50px;">18:42:10</div>
+<div style="color: #3b82f6; min-width: 75px;">Code</div>
+<div style="flex: 1; color: #e2e8f0;">Writing tests - iteration 12</div>
+<div style="color: #10b981;">●</div>
+</div>
+<div style="display: flex; gap: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 6px; border-left: 3px solid #8b5cf6;">
+<div style="color: #64748b; font-size: 0.65rem; min-width: 50px;">18:42:05</div>
+<div style="color: #8b5cf6; min-width: 75px;">A2A</div>
+<div style="flex: 1; color: #e2e8f0;">Research → Code: "Get implementation details"</div>
+<div style="color: #f59e0b;">⏳</div>
+</div>
+<div style="display: flex; gap: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 6px; border-left: 3px solid #ef4444;">
+<div style="color: #64748b; font-size: 0.65rem; min-width: 50px;">18:41:58</div>
+<div style="color: #ef4444; min-width: 75px;">DataProc</div>
+<div style="flex: 1; color: #ef4444;">Rate limit exceeded - retrying</div>
+<div style="color: #ef4444;">⚠</div>
+</div>
+<div style="display: flex; gap: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 6px; border-left: 3px solid #10b981;">
+<div style="color: #64748b; font-size: 0.65rem; min-width: 50px;">18:41:45</div>
+<div style="color: #3b82f6; min-width: 75px;">Writer</div>
+<div style="flex: 1; color: #e2e8f0;">Drafting section 3...</div>
+<div style="color: #10b981;">●</div>
+</div>
+<div style="display: flex; gap: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 6px; border-left: 3px solid #3b82f6;">
+<div style="color: #64748b; font-size: 0.65rem; min-width: 50px;">18:41:30</div>
+<div style="color: #3b82f6; min-width: 75px;">System</div>
+<div style="flex: 1; color: #e2e8f0;">Auto-checkpoint saved: 12.4K tokens</div>
+<div style="color: #64748b;">✓</div>
+</div>
+</div>
+</div>
+
+<!-- Right: Detail Panel -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; display: flex; flex-direction: column;">
+<div style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+<span style="font-weight: 600; font-size: 0.8rem;">Agent Details</span>
+<span style="color: #64748b; font-size: 0.65rem; cursor: pointer;">⋮</span>
+</div>
+<div style="padding: 0.75rem; overflow-y: auto; flex: 1;">
+<!-- Selected Agent -->
+<div style="margin-bottom: 0.75rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+<div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%; status-blink; box-shadow: 0 0 10px #10b981;"></div>
+<span style="font-weight: 600; font-size: 1rem;">Research Agent</span>
+</div>
+<div style="font-size: 0.75rem; color: #64748b;">gpt-4-turbo • Created 2h ago</div>
+</div>
+
+<!-- Mini Stats -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem;">
+<div style="background: #0f172a; border-radius: 6px; padding: 0.5rem; text-align: center;">
+<div style="color: #64748b; font-size: 0.65rem;">Iterations</div>
+<div style="font-size: 1.1rem; font-weight: 600; color: #3b82f6;">5</div>
+</div>
+<div style="background: #0f172a; border-radius: 6px; padding: 0.5rem; text-align: center;">
+<div style="color: #64748b; font-size: 0.65rem;">Tokens</div>
+<div style="font-size: 1.1rem; font-weight: 600; color: #10b981;">2,340</div>
+</div>
+<div style="background: #0f172a; border-radius: 6px; padding: 0.5rem; text-align: center;">
+<div style="color: #64748b; font-size: 0.65rem;">Cost</div>
+<div style="font-size: 1.1rem; font-weight: 600; color: #f59e0b;">$0.47</div>
+</div>
+<div style="background: #0f172a; border-radius: 6px; padding: 0.5rem; text-align: center;">
+<div style="color: #64748b; font-size: 0.65rem;">Latency</div>
+<div style="font-size: 1.1rem; font-weight: 600; color: #8b5cf6;">245ms</div>
+</div>
+</div>
+
+<!-- Current Activity -->
+<div style="margin-bottom: 0.75rem;">
+<div style="font-weight: 500; font-size: 0.75rem; margin-bottom: 0.3rem; color: #94a3b8;">Current Activity</div>
+<div style="background: #0f172a; border-radius: 6px; padding: 0.5rem; font-size: 0.75rem;">
+<div style="color: #10b981;">→ Searching web...</div>
+<div style="color: #64748b; margin-top: 0.2rem; font-size: 0.7rem;">Tool: search_web</div>
+</div>
+</div>
+
+<!-- Actions -->
+<div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+<button style="background: #f59e0b; border: none; color: white; padding: 0.35rem 0.5rem; border-radius: 6px; font-size: 0.7rem;">⏸ Pause</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.35rem 0.5rem; border-radius: 6px; font-size: 0.7rem;">⏹ Stop</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.35rem 0.5rem; border-radius: 6px; font-size: 0.7rem;">💬 Chat</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bottom: Quick Stats + Controls -->
+<div style="padding: 0 0.6rem 0.6rem;">
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.6rem; display: flex; align-items: center; gap: 1.5rem;">
+<div style="display: flex; gap: 1rem; align-items: center;">
+<div style="display: flex; align-items: center; gap: 0.3rem;">
+<div style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; status-blink;"></div>
+<span style="font-size: 0.8rem;"><span style="font-weight: 600;">3</span> <span style="color: #64748b;">running</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 0.3rem;">
+<div style="width: 8px; height: 8px; background: #fbbf24; border-radius: 50%;"></div>
+<span style="font-size: 0.8rem;"><span style="font-weight: 600;">1</span> <span style="color: #64748b;">idle</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 0.3rem;">
+<div style="width: 8px; height: 8px; background: #ef4444; border-radius: 50%; error-blink;"></div>
+<span style="font-size: 0.8rem;"><span style="font-weight: 600;">1</span> <span style="color: #64748b;">error</span></span>
+</div>
+<div style="font-size: 0.8rem; color: #64748b;">|</div>
+<div style="font-size: 0.8rem;"><span style="color: #64748b;">Tokens:</span> <span style="font-weight: 600; color: #3b82f6;">12.4K</span></div>
+<div style="font-size: 0.8rem;"><span style="color: #64748b;">Cost:</span> <span style="font-weight: 600; color: #f59e0b;">$2.34</span></div>
+</div>
+<div style="margin-left: auto; display: flex; gap: 0.35rem;">
+<button style="background: #10b981; border: none; color: white; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.7rem;">▶ Start All</button>
+<button style="background: #f59e0b; border: none; color: white; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.7rem;">⏸ Pause</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.7rem;">⏹ Stop</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.7rem;">💾 Checkpoint</button>
+<button style="background: #8b5cf6; border: none; color: white; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.7rem;">↩ Restore</button>
+<button style="background: #334155; border: none; color: #e2e8f0; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.7rem;">📋 Logs</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Combined Features:</h3>
+<ul>
+<li><strong>Draggable panels</strong> - customize workspace layout (like Mockup F)</li>
+<li><strong>Activity Timeline</strong> - real-time feed with filter tabs (from Mockup D)</li>
+<li><strong>Detail Panel</strong> - selected agent details with stats (from Mockup E)</li>
+<li><strong>Pulsing borders</strong> - green for running, yellow for idle, red for error (from Mockup G)</li>
+<li><strong>Error fast-flash</strong> - errors blink faster (0.8s vs 2s) for urgency</li>
+<li><strong>Status dots</strong> - with glow effect for visibility</li>
+<li><strong>Dark mode shown</strong> with toggle</li>
+<li><strong>Tab navigation</strong> - Dashboard, Agents, Chat, Knowledge Graph, A2A, Settings</li>
+</ul>
+</div>

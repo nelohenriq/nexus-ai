@@ -1,0 +1,161 @@
+<h2>Dashboard Design G: Minimal Cards with Status</h2>
+<p class="subtitle">Clean, focused design with large status indicators</p>
+
+<div class="mockup">
+<div class="mockup-header">NEXUS Dashboard - Minimal Cards</div>
+<div class="mockup-body" style="background: #0f172a; padding: 0; color: #e2e8f0; font-family: system-ui, sans-serif;">
+<!-- Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: #1e293b; border-bottom: 1px solid #334155;">
+<div style="display: flex; gap: 1rem; align-items: center;">
+<span style="font-weight: bold; font-size: 1.1rem;">NEXUS</span>
+</div>
+<div style="display: flex; gap: 0.5rem;">
+<button style="background: transparent; border: 1px solid #475569; color: #fbbf24; padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.8rem;">🌙</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">+ Agent</button>
+</div>
+</div>
+
+<!-- Tabs -->
+<div style="display: flex; background: #1e293b; padding: 0 1rem; border-bottom: 1px solid #334155;">
+<div style="padding: 0.6rem 1rem; background: #0f172a; border-bottom: 2px solid #3b82f6; color: #3b82f6; font-size: 0.85rem; cursor: pointer;">Dashboard</div>
+<div style="padding: 0.6rem 1rem; color: #94a3b8; font-size: 0.85rem; cursor: pointer;">Agents</div>
+<div style="padding: 0.6rem 1rem; color: #94a3b8; font-size: 0.85rem; cursor: pointer;">Chat</div>
+<div style="padding: 0.6rem 1rem; color: #94a3b8; font-size: 0.85rem; cursor: pointer;">Knowledge Graph</div>
+<div style="padding: 0.6rem 1rem; color: #94a3b8; font-size: 0.85rem; cursor: pointer;">A2A <span style="background: #8b5cf6; padding: 0.1rem 0.35rem; border-radius: 999px; font-size: 0.65rem; margin-left: 0.2rem;">7</span></div>
+<div style="padding: 0.6rem 1rem; color: #94a3b8; font-size: 0.85rem; cursor: pointer;">Settings</div>
+</div>
+
+<!-- Summary Stats Bar -->
+<div style="padding: 1rem; background: #1e293b; margin: 1rem; border-radius: 8px; display: flex; gap: 2rem; align-items: center;">
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 12px; height: 12px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981;"></div>
+<span style="font-size: 1.5rem; font-weight: 600;">3</span>
+<span style="color: #64748b; font-size: 0.85rem;">running</span>
+</div>
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 12px; height: 12px; background: #fbbf24; border-radius: 50%;"></div>
+<span style="font-size: 1.5rem; font-weight: 600;">1</span>
+<span style="color: #64748b; font-size: 0.85rem;">idle</span>
+</div>
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 12px; height: 12px; background: #ef4444; border-radius: 50%;"></div>
+<span style="font-size: 1.5rem; font-weight: 600;">1</span>
+<span style="color: #64748b; font-size: 0.85rem;">error</span>
+</div>
+<div style="margin-left: auto; text-align: right;">
+<div style="font-size: 0.75rem; color: #64748b;">Total Tokens</div>
+<div style="font-size: 1.25rem; font-weight: 600; color: #3b82f6;">12,400</div>
+</div>
+<div style="text-align: right;">
+<div style="font-size: 0.75rem; color: #64748b;">Cost</div>
+<div style="font-size: 1.25rem; font-weight: 600; color: #f59e0b;">$2.34</div>
+</div>
+</div>
+
+<!-- Large Agent Cards -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0 1rem 1rem;">
+<!-- Running Agent -->
+<div style="background: #1e293b; border-radius: 12px; padding: 1.25rem; position: relative; overflow: hidden; border: 2px solid #10b981; animation: pulse-border 2s infinite;">
+<style>
+@keyframes pulse-border { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); } }
+</style>
+<div style="position: absolute; top: 1rem; right: 1rem; width: 16px; height: 16px; background: #10b981; border-radius: 50%; animation: blink 1s infinite; box-shadow: 0 0 15px #10b981;"></div>
+<h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Research Agent</h3>
+<div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.75rem;">gpt-4-turbo</div>
+<div style="background: #0f172a; border-radius: 8px; padding: 0.75rem; font-size: 0.85rem;">
+<div style="color: #10b981; margin-bottom: 0.25rem;">Searching web...</div>
+<div style="color: #64748b; font-size: 0.75rem;">"AI trends 2024"</div>
+</div>
+<div style="display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.8rem;">
+<span><span style="color: #64748b;">Iter:</span> 5</span>
+<span><span style="color: #64748b;">Tok:</span> 2,340</span>
+</div>
+</div>
+
+<!-- Running Agent -->
+<div style="background: #1e293b; border-radius: 12px; padding: 1.25rem; position: relative; overflow: hidden; border: 2px solid #10b981; animation: pulse-border 2s infinite;">
+<div style="position: absolute; top: 1rem; right: 1rem; width: 16px; height: 16px; background: #10b981; border-radius: 50%; animation: blink 1s infinite; box-shadow: 0 0 15px #10b981;"></div>
+<h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Code Assistant</h3>
+<div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.75rem;">claude-3-opus</div>
+<div style="background: #0f172a; border-radius: 8px; padding: 0.75rem; font-size: 0.85rem;">
+<div style="color: #10b981; margin-bottom: 0.25rem;">Writing tests...</div>
+<div style="color: #64748b; font-size: 0.75rem;">auth module</div>
+</div>
+<div style="display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.8rem;">
+<span><span style="color: #64748b;">Iter:</span> 12</span>
+<span><span style="color: #64748b;">Tok:</span> 8,456</span>
+</div>
+</div>
+
+<!-- Idle Agent -->
+<div style="background: #1e293b; border-radius: 12px; padding: 1.25rem; position: relative; overflow: hidden; border: 2px solid #fbbf24;">
+<div style="position: absolute; top: 1rem; right: 1rem; width: 16px; height: 16px; background: #fbbf24; border-radius: 50%;"></div>
+<h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Summarizer</h3>
+<div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.75rem;">gpt-3.5-turbo</div>
+<div style="background: #0f172a; border-radius: 8px; padding: 0.75rem; font-size: 0.85rem; color: #64748b;">
+Ready • No active task
+</div>
+<div style="display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.8rem;">
+<span><span style="color: #64748b;">Iter:</span> 0</span>
+<span><span style="color: #64748b;">Tok:</span> 0</span>
+</div>
+</div>
+
+<!-- Error Agent -->
+<div style="background: #1e293b; border-radius: 12px; padding: 1.25rem; position: relative; overflow: hidden; border: 2px solid #ef4444;">
+<div style="position: absolute; top: 1rem; right: 1rem; width: 16px; height: 16px; background: #ef4444; border-radius: 50%;"></div>
+<h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Data Processor</h3>
+<div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.75rem;">gpt-4</div>
+<div style="background: #1c1917; border-radius: 8px; padding: 0.75rem; font-size: 0.85rem;">
+<div style="color: #ef4444; margin-bottom: 0.25rem;">Rate limit exceeded</div>
+<div style="color: #64748b; font-size: 0.75rem;">Retry in 60s • <a href="#" style="color: #3b82f6;">View error</a></div>
+</div>
+<div style="display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.8rem;">
+<span><span style="color: #64748b;">Iter:</span> 3</span>
+<span><span style="color: #64748b;">Tok:</span> 890</span>
+</div>
+</div>
+
+<!-- Running Agent -->
+<div style="background: #1e293b; border-radius: 12px; padding: 1.25rem; position: relative; overflow: hidden; border: 2px solid #10b981; animation: pulse-border 2s infinite;">
+<div style="position: absolute; top: 1rem; right: 1rem; width: 16px; height: 16px; background: #10b981; border-radius: 50%; animation: blink 1s infinite; box-shadow: 0 0 15px #10b981;"></div>
+<h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Writer Bot</h3>
+<div style="color: #64748b; font-size: 0.85rem; margin-bottom: 0.75rem;">claude-3-sonnet</div>
+<div style="background: #0f172a; border-radius: 8px; padding: 0.75rem; font-size: 0.85rem;">
+<div style="color: #10b981; margin-bottom: 0.25rem;">Drafting content...</div>
+<div style="color: #64748b; font-size: 0.75rem;">Blog post section 3</div>
+</div>
+<div style="display: flex; gap: 1rem; margin-top: 0.75rem; font-size: 0.8rem;">
+<span><span style="color: #64748b;">Iter:</span> 8</span>
+<span><span style="color: #64748b;">Tok:</span> 4,210</span>
+</div>
+</div>
+
+<!-- Add Agent Card -->
+<div style="background: transparent; border: 2px dashed #475569; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; min-height: 180px;">
+<div style="font-size: 2rem; color: #475569;">+</div>
+<div style="color: #64748b; font-size: 0.9rem;">New Agent</div>
+</div>
+</div>
+
+<!-- Bottom Actions -->
+<div style="padding: 0 1rem 1rem; display: flex; gap: 0.5rem; justify-content: center;">
+<button style="background: #10b981; border: none; color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem;">▶ Start All</button>
+<button style="background: #f59e0b; border: none; color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem;">⏸ Pause All</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem;">⏹ Stop All</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem;">💾 Checkpoint</button>
+<button style="background: #8b5cf6; border: none; color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem;">↩ Restore</button>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Key Features:</h3>
+<ul>
+<li><strong>Large status dots</strong> with glow effect for visibility</li>
+<li><strong>Pulsing borders</strong> on running agents</li>
+<li><strong>Clean summary bar</strong> at top with running/idle/error counts</li>
+<li><strong>Minimal card design</strong> - focused on essential info</li>
+<li><strong>Easy scan</strong> - status visible at a glance</li>
+</ul>
+</div>

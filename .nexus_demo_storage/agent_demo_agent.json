@@ -1,0 +1,20 @@
+{
+  "agent_id": "demo_agent",
+  "config": {
+    "system_prompt": "Test agent",
+    "tools": [],
+    "max_iterations": 10,
+    "max_tokens": 4096,
+    "temperature": 0.7,
+    "continue_on_tool_error": true
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello"
+    }
+  ],
+  "metadata": {
+    "created": "2026-04-09T20:52:17.500761"
+  }
+}

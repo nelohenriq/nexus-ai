@@ -1,0 +1,13 @@
+{"type":"server-started","port":3000,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:3000","screen_dir":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content","state_dir":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\state"}
+{"source":"user-event","type":"click","text":"D\n\nAll of the Above\nFull-featured web layer: dashboard + chat + API gateway","choice":"all","id":null,"timestamp":1775843084004}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\question-2.html"}
+{"source":"user-event","type":"click","text":"A\n\nReact + Vite\nPopular, huge ecosystem, fast HMR. Good for complex UIs.","choice":"react","id":null,"timestamp":1775843309024}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-1.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-2.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-3.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-4.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-5.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-6.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-7.html"}
+{"type":"screen-added","file":"D:\\Projects\\nexus\\nexus_project\\.superpowers\\brainstorm\\session-1\\content\\dashboard-mockup-8.html"}
+{"type":"server-stopped","reason":"idle timeout"}

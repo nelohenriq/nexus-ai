@@ -1,0 +1,154 @@
+<h2>Dashboard Design Option B: Full Control Panel</h2>
+<p class="subtitle">Complete dashboard with knowledge graph, A2A, controls, and dark mode</p>
+
+<div class="mockup">
+<div class="mockup-header">NEXUS Dashboard - Full Control Panel</div>
+<div class="mockup-body" style="background: #0f172a; padding: 1rem; color: #e2e8f0;">
+<!-- Top Bar -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #334155;">
+<div style="display: flex; gap: 1rem; align-items: center;">
+<span style="font-weight: bold; font-size: 1.25rem;">NEXUS</span>
+<span style="background: #3b82f6; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.75rem;">v2.0.0</span>
+</div>
+<div style="display: flex; gap: 1.5rem; align-items: center;">
+<button style="background: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Sun</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">+ New Agent</button>
+</div>
+</div>
+
+<!-- Metrics Row -->
+<div style="display: flex; gap: 0.75rem; margin-bottom: 1rem;">
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Agents</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">5</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Active</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #10b981;">3</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Tokens</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #f59e0b;">12.4K</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">A2A Requests</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #8b5cf6;">7</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Cost</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #ef4444;">$2.34</div>
+</div>
+</div>
+
+<!-- Main Grid -->
+<div style="display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 1rem;">
+<!-- Left: Agent List -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem;">
+<div style="font-weight: bold; margin-bottom: 0.75rem; display: flex; justify-content: space-between;">
+<span>Agents</span>
+<span style="font-size: 0.75rem; color: #94a3b8;">5 total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0.5rem;">
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem; border-left: 3px solid #10b981;">
+<div style="font-weight: 500;">Research Agent</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">gpt-4-turbo</div>
+</div>
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem; border-left: 3px solid #10b981;">
+<div style="font-weight: 500;">Code Assistant</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">claude-3-opus</div>
+</div>
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem; border-left: 3px solid #64748b;">
+<div style="font-weight: 500;">Summarizer</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">gpt-3.5-turbo</div>
+</div>
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem; border-left: 3px solid #ef4444;">
+<div style="font-weight: 500;">Data Processor</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">gpt-4</div>
+</div>
+</div>
+</div>
+
+<!-- Center: Knowledge Graph -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem;">
+<div style="font-weight: bold; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+<span>Knowledge Graph</span>
+<div style="display: flex; gap: 0.5rem;">
+<button style="background: #334155; border: none; color: #94a3b8; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem;">Filter</button>
+<button style="background: #334155; border: none; color: #94a3b8; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.7rem;">Expand</button>
+</div>
+</div>
+<div style="background: #0f172a; border-radius: 8px; height: 200px; display: flex; align-items: center; justify-content: center; position: relative;">
+<!-- Simplified graph visualization -->
+<div style="position: absolute; top: 40px; left: 50px; background: #3b82f6; width: 60px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">Research</div>
+<div style="position: absolute; top: 80px; left: 150px; background: #10b981; width: 50px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">Code</div>
+<div style="position: absolute; top: 30px; right: 60px; background: #f59e0b; width: 70px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">API Data</div>
+<div style="position: absolute; bottom: 40px; left: 80px; background: #8b5cf6; width: 80px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">Summaries</div>
+<div style="position: absolute; bottom: 60px; right: 80px; background: #ef4444; width: 60px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">Errors</div>
+<!-- Connection lines -->
+<svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+<line x1="110" y1="55" x2="150" y2="95" stroke="#475569" stroke-width="2"></line>
+<line x1="170" y1="95" x2="250" y2="45" stroke="#475569" stroke-width="2"></line>
+<line x1="110" y1="55" x2="120" y2="170" stroke="#475569" stroke-width="2"></line>
+</svg>
+</div>
+</div>
+
+<!-- Right: A2A Requests -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem;">
+<div style="font-weight: bold; margin-bottom: 0.75rem; display: flex; justify-content: space-between;">
+<span>A2A Requests</span>
+<span style="background: #8b5cf6; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.7rem;">7 pending</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem;">
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem;">
+<div style="color: #3b82f6;">Research → Code</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">"Get implementation details"</div>
+<div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+<button style="background: #10b981; border: none; color: white; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.65rem;">Approve</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.65rem;">Deny</button>
+</div>
+</div>
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem;">
+<div style="color: #10b981;">Code → Research</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">"Search for docs"</div>
+<div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+<button style="background: #10b981; border: none; color: white; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.65rem;">Approve</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.65rem;">Deny</button>
+</div>
+</div>
+<div style="background: #334155; border-radius: 6px; padding: 0.5rem; opacity: 0.6;">
+<div style="color: #64748b;">Writer → Summarizer</div>
+<div style="font-size: 0.7rem; color: #94a3b8;">"Summarize draft"</div>
+<div style="font-size: 0.65rem; color: #10b981;">Approved</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bottom: Control Panel -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+<div style="font-weight: bold; margin-bottom: 0.75rem;">Global Controls</div>
+<div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+<button style="background: #10b981; border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px;">Start All</button>
+<button style="background: #f59e0b; border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px;">Pause All</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px;">Stop All</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px;">Checkpoint</button>
+<button style="background: #8b5cf6; border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px;">Restore</button>
+<button style="background: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 0.5rem 1rem; border-radius: 6px;">Export Logs</button>
+<button style="background: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 0.5rem 1rem; border-radius: 6px;">Clear Cache</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Features of this design:</h3>
+<ul>
+<li><strong>Dark mode shown</strong> (toggle for light mode in header)</li>
+<li><strong>Knowledge Graph panel</strong> - visual representation of agent relationships and data flow</li>
+<li><strong>A2A Requests panel</strong> - approve/deny agent-to-agent communication requests</li>
+<li><strong>Global controls</strong> - start/pause/stop all agents, checkpoint, restore, logs, cache</li>
+<li><strong>Metrics bar</strong> - agents, active, tokens, A2A count, cost</li>
+<li><strong>Agent list</strong> with status indicators (colored borders)</li>
+</ul>
+</div>

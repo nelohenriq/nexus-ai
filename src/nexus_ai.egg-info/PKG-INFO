@@ -1,0 +1,145 @@
+Metadata-Version: 2.4
+Name: nexus-ai
+Version: 2.0.0
+Summary: NEXUS - Unified Agentic AI Framework
+Author-email: Meta-Agentic Team <team@nexus-ai.dev>
+License: MIT
+Keywords: ai,agent,llm,framework,autonomous
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Software Development :: Libraries :: Application Frameworks
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: aiofiles>=23.0.0
+Requires-Dist: aiohttp>=3.9.0
+Requires-Dist: aiosqlite>=0.19.0
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: typer>=0.9.0
+Requires-Dist: rich>=13.0.0
+Provides-Extra: openai
+Requires-Dist: openai>=1.0.0; extra == "openai"
+Provides-Extra: anthropic
+Requires-Dist: anthropic>=0.18.0; extra == "anthropic"
+Provides-Extra: vault
+Requires-Dist: hvac>=2.0.0; extra == "vault"
+Provides-Extra: docker
+Requires-Dist: docker>=7.0.0; extra == "docker"
+Provides-Extra: api
+Requires-Dist: fastapi>=0.109.0; extra == "api"
+Requires-Dist: uvicorn>=0.27.0; extra == "api"
+Requires-Dist: httpx>=0.26.0; extra == "api"
+Provides-Extra: all
+Requires-Dist: openai>=1.0.0; extra == "all"
+Requires-Dist: anthropic>=0.18.0; extra == "all"
+Requires-Dist: hvac>=2.0.0; extra == "all"
+Requires-Dist: docker>=7.0.0; extra == "all"
+Requires-Dist: fastapi>=0.109.0; extra == "all"
+Requires-Dist: uvicorn>=0.27.0; extra == "all"
+Requires-Dist: httpx>=0.26.0; extra == "all"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: ruff>=0.1.0; extra == "dev"
+Requires-Dist: mypy>=1.7.0; extra == "dev"
+Requires-Dist: bandit>=1.7.0; extra == "dev"
+Requires-Dist: safety>=3.0.0; extra == "dev"
+
+# NEXUS Framework
+
+**Version:** 2.0.0  
+**Status:** Development Blueprint
+
+NEXUS is a unified, standalone agentic framework that integrates the best features from four existing frameworks (Hermes, OpenClaw, Agent Zero, and OpenFang) while eliminating their identified weaknesses.
+
+## Features
+
+- **Standalone** - No external backend dependencies required
+- **Secure** - Security-first design with 16 fully-implemented layers
+- **Performant** - Optimized architecture without sacrificing Python's flexibility
+- **Extensible** - Hexagonal architecture with dependency injection container
+- **Autonomous** - Built-in scheduling and background agent capabilities with checkpointing
+- **User-Friendly** - Zero-glitch provider switching, simple configuration
+- **Efficient** - Built-in token optimization, prompt caching, and context compression
+- **Multimodal** - Native support for images, PDFs, and audio across all providers
+
+## Quick Start
+
+```bash
+# Install
+pip install nexus-ai
+
+# Initialize (auto-detects Ollama if available)
+nexus init
+
+# Run an agent
+nexus run assistant -p "Hello, world!"
+
+# Check status
+nexus status
+```
+
+## Configuration
+
+NEXUS works out of the box with zero configuration using Ollama. For cloud providers:
+
+```yaml
+llm:
+  provider: openai  # or: ollama, anthropic, openai-compatible
+  model: gpt-4-turbo
+  api_key: ${OPENAI_API_KEY}
+
+budget:
+  max_cost_usd: 10.0
+```
+
+## Architecture
+
+```
+┌─────────────────────────────────────────┐
+│ Channels Layer (CLI, REST, Telegram)    │
+├─────────────────────────────────────────┤
+│ Dispatcher Layer (Router, Session)     │
+├─────────────────────────────────────────┤
+│ Agent Layer (Loop, Tools, Memory)       │
+├─────────────────────────────────────────┤
+│ Efficiency Layer (Cache, Budget, Rate) │
+├─────────────────────────────────────────┤
+│ Ports Layer (Protocol Interfaces)       │
+├─────────────────────────────────────────┤
+│ DI Container (Adapter Management)      │
+├─────────────────────────────────────────┤
+│ LLM Adapters (OpenAI, Ollama, Claude)   │
+├─────────────────────────────────────────┤
+│ Security Layer (16 Layers)              │
+└─────────────────────────────────────────┘
+```
+
+## Documentation
+
+- [Configuration Guide](docs/config.md)
+- [Provider Setup](docs/providers.md)
+- [Security Guide](docs/security.md)
+- [API Reference](docs/api/)
+
+## Development
+
+```bash
+# Install dev dependencies
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+
+# Run with coverage
+pytest --cov=nexus
+```
+
+## License
+
+MIT License - See LICENSE file for details.

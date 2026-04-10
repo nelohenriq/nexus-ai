@@ -1,0 +1,103 @@
+<h2>Dashboard Design Option A: Card Grid</h2>
+<p class="subtitle">Overview with agent cards, metrics at a glance</p>
+
+<div class="mockup">
+<div class="mockup-header">NEXUS Dashboard - Card Grid Layout</div>
+<div class="mockup-body" style="background: #f8fafc; padding: 1rem;">
+<div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+<div style="background: #3b82f6; color: white; padding: 1rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.75rem; opacity: 0.8;">Total Agents</div>
+<div style="font-size: 2rem; font-weight: bold;">5</div>
+</div>
+<div style="background: #10b981; color: white; padding: 1rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.75rem; opacity: 0.8;">Active</div>
+<div style="font-size: 2rem; font-weight: bold;">3</div>
+</div>
+<div style="background: #f59e0b; color: white; padding: 1rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.75rem; opacity: 0.8;">Total Tokens</div>
+<div style="font-size: 2rem; font-weight: bold;">12.4K</div>
+</div>
+<div style="background: #8b5cf6; color: white; padding: 1rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.75rem; opacity: 0.8;">Avg Latency</div>
+<div style="font-size: 2rem; font-weight: bold;">245ms</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+<div style="background: white; border: 2px solid #10b981; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<span style="font-weight: bold;">Research Agent</span>
+<span style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">Running</span>
+</div>
+<div style="font-size: 0.85rem; color: #64748b;">
+<div>Model: gpt-4-turbo</div>
+<div>Iterations: 5 | Tokens: 2,340</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #f1f5f9; border-radius: 4px;">Last: Searching web for "AI trends 2024"</div>
+</div>
+</div>
+
+<div style="background: white; border: 2px solid #10b981; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<span style="font-weight: bold;">Code Assistant</span>
+<span style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">Running</span>
+</div>
+<div style="font-size: 0.85rem; color: #64748b;">
+<div>Model: claude-3-opus</div>
+<div>Iterations: 12 | Tokens: 8,456</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #f1f5f9; border-radius: 4px;">Last: Writing tests for auth module</div>
+</div>
+</div>
+
+<div style="background: white; border: 2px solid #64748b; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<span style="font-weight: bold;">Summarizer</span>
+<span style="background: #64748b; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">Idle</span>
+</div>
+<div style="font-size: 0.85rem; color: #64748b;">
+<div>Model: gpt-3.5-turbo</div>
+<div>Iterations: 0 | Tokens: 0</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #f1f5f9; border-radius: 4px;">Ready</div>
+</div>
+</div>
+
+<div style="background: white; border: 2px solid #ef4444; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<span style="font-weight: bold;">Data Processor</span>
+<span style="background: #ef4444; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">Error</span>
+</div>
+<div style="font-size: 0.85rem; color: #64748b;">
+<div>Model: gpt-4</div>
+<div>Iterations: 3 | Tokens: 890</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #fef2f2; border-radius: 4px; color: #ef4444;">Rate limit exceeded</div>
+</div>
+</div>
+
+<div style="background: white; border: 2px solid #10b981; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<span style="font-weight: bold;">Writer Bot</span>
+<span style="background: #10b981; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">Running</span>
+</div>
+<div style="font-size: 0.85rem; color: #64748b;">
+<div>Model: claude-3-sonnet</div>
+<div>Iterations: 8 | Tokens: 4,210</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #f1f5f9; border-radius: 4px;">Last: Drafting blog post</div>
+</div>
+</div>
+
+<div style="background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+<span style="color: #64748b;">+ New Agent</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Features of this design:</h3>
+<ul>
+<li>Metrics bar at top shows key stats at a glance</li>
+<li>Card grid shows all agents with status colors</li>
+<li>Each card shows model, iterations, tokens, last activity</li>
+<li>Add new agent card with dashed border</li>
+<li>Click card to expand details or open agent</li>
+</ul>
+</div>

@@ -1,0 +1,179 @@
+<h2>Dashboard Design C: Tab-Based with Status Indicators</h2>
+<p class="subtitle">Tab navigation with pulsing status, knowledge graph in separate tab</p>
+
+<div class="mockup">
+<div class="mockup-header">NEXUS Dashboard - Tab-Based Layout</div>
+<div class="mockup-body" style="background: #0f172a; padding: 0; color: #e2e8f0;">
+<!-- Top Bar -->
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: #1e293b; border-bottom: 1px solid #334155;">
+<div style="display: flex; gap: 1rem; align-items: center;">
+<span style="font-weight: bold; font-size: 1.25rem;">NEXUS</span>
+<span style="background: #3b82f6; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem;">v2.0.0</span>
+</div>
+<div style="display: flex; gap: 1rem; align-items: center;">
+<button style="background: transparent; border: 1px solid #475569; color: #fbbf24; padding: 0.4rem 0.75rem; border-radius: 6px; cursor: pointer;">🌙 Dark</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.4rem 0.75rem; border-radius: 6px; cursor: pointer;">+ New Agent</button>
+</div>
+</div>
+
+<!-- Tab Navigation -->
+<div style="display: flex; background: #1e293b; border-bottom: 1px solid #334155; padding: 0 1rem;">
+<div style="padding: 0.75rem 1.25rem; background: #0f172a; border-bottom: 2px solid #3b82f6; color: #3b82f6; font-weight: 500; cursor: pointer;">Dashboard</div>
+<div style="padding: 0.75rem 1.25rem; color: #94a3b8; cursor: pointer;">Agents</div>
+<div style="padding: 0.75rem 1.25rem; color: #94a3b8; cursor: pointer;">Chat</div>
+<div style="padding: 0.75rem 1.25rem; color: #94a3b8; cursor: pointer; display: flex; align-items: center; gap: 0.25rem;">Knowledge Graph</div>
+<div style="padding: 0.75rem 1.25rem; color: #94a3b8; cursor: pointer;">A2A Requests <span style="background: #8b5cf6; color: white; padding: 0.1rem 0.4rem; border-radius: 999px; font-size: 0.65rem; margin-left: 0.25rem;">7</span></div>
+<div style="padding: 0.75rem 1.25rem; color: #94a3b8; cursor: pointer;">Settings</div>
+</div>
+
+<!-- Tab Content: Dashboard -->
+<div style="padding: 1rem;">
+<!-- Metrics Row -->
+<div style="display: flex; gap: 0.75rem; margin-bottom: 1rem;">
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Agents</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">5</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Active</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #10b981;">3</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Tokens</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #f59e0b;">12.4K</div>
+</div>
+<div style="background: #1e293b; border: 1px solid #334155; padding: 0.75rem; border-radius: 8px; flex: 1;">
+<div style="font-size: 0.7rem; color: #94a3b8;">Cost</div>
+<div style="font-size: 1.5rem; font-weight: bold; color: #ef4444;">$2.34</div>
+</div>
+</div>
+
+<!-- Agent Cards with Status Indicators -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+<!-- Running agent - pulsing green border -->
+<div style="background: #1e293b; border: 2px solid #10b981; border-radius: 8px; padding: 1rem; animation: pulse-green 2s infinite;">
+<style>
+@keyframes pulse-green { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } }
+</style>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; animation: blink 1s infinite;"></div>
+<span style="font-weight: bold;">Research Agent</span>
+</div>
+<span style="font-size: 0.75rem; color: #10b981;">Running</span>
+</div>
+<div style="font-size: 0.8rem; color: #94a3b8;">
+<div>Model: gpt-4-turbo</div>
+<div>Iterations: 5 | Tokens: 2,340</div>
+</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 4px; font-size: 0.75rem;">
+Searching web for "AI trends 2024"...
+</div>
+</div>
+
+<!-- Running agent - pulsing green border -->
+<div style="background: #1e293b; border: 2px solid #10b981; border-radius: 8px; padding: 1rem; animation: pulse-green 2s infinite;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; animation: blink 1s infinite;"></div>
+<span style="font-weight: bold;">Code Assistant</span>
+</div>
+<span style="font-size: 0.75rem; color: #10b981;">Running</span>
+</div>
+<div style="font-size: 0.8rem; color: #94a3b8;">
+<div>Model: claude-3-opus</div>
+<div>Iterations: 12 | Tokens: 8,456</div>
+</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 4px; font-size: 0.75rem;">
+Writing tests for auth module...
+</div>
+</div>
+
+<!-- Idle agent - yellow indicator -->
+<div style="background: #1e293b; border: 2px solid #fbbf24; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 10px; height: 10px; background: #fbbf24; border-radius: 50%;"></div>
+<span style="font-weight: bold;">Summarizer</span>
+</div>
+<span style="font-size: 0.75rem; color: #fbbf24;">Idle</span>
+</div>
+<div style="font-size: 0.8rem; color: #94a3b8;">
+<div>Model: gpt-3.5-turbo</div>
+<div>Iterations: 0 | Tokens: 0</div>
+</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 4px; font-size: 0.75rem; color: #94a3b8;">
+Ready
+</div>
+</div>
+
+<!-- Error agent - red indicator -->
+<div style="background: #1e293b; border: 2px solid #ef4444; border-radius: 8px; padding: 1rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 10px; height: 10px; background: #ef4444; border-radius: 50%;"></div>
+<span style="font-weight: bold;">Data Processor</span>
+</div>
+<span style="font-size: 0.75rem; color: #ef4444;">Error</span>
+</div>
+<div style="font-size: 0.8rem; color: #94a3b8;">
+<div>Model: gpt-4</div>
+<div>Iterations: 3 | Tokens: 890</div>
+</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #1c1917; border-radius: 4px; font-size: 0.75rem; color: #ef4444;">
+Rate limit exceeded
+</div>
+</div>
+
+<!-- Running agent -->
+<div style="background: #1e293b; border: 2px solid #10b981; border-radius: 8px; padding: 1rem; animation: pulse-green 2s infinite;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem;">
+<div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; animation: blink 1s infinite;"></div>
+<span style="font-weight: bold;">Writer Bot</span>
+</div>
+<span style="font-size: 0.75rem; color: #10b981;">Running</span>
+</div>
+<div style="font-size: 0.8rem; color: #94a3b8;">
+<div>Model: claude-3-sonnet</div>
+<div>Iterations: 8 | Tokens: 4,210</div>
+</div>
+<div style="margin-top: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 4px; font-size: 0.75rem;">
+Drafting blog post...
+</div>
+</div>
+
+<!-- Add new agent -->
+<div style="background: transparent; border: 2px dashed #475569; border-radius: 8px; padding: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; min-height: 120px;">
+<span style="color: #94a3b8;">+ New Agent</span>
+</div>
+</div>
+
+<!-- Global Controls -->
+<div style="background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+<div style="font-weight: bold; margin-bottom: 0.75rem; font-size: 0.9rem;">Global Controls</div>
+<div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+<button style="background: #10b981; border: none; color: white; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">▶ Start All</button>
+<button style="background: #f59e0b; border: none; color: white; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">⏸ Pause All</button>
+<button style="background: #ef4444; border: none; color: white; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">⏹ Stop All</button>
+<button style="background: #3b82f6; border: none; color: white; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">💾 Checkpoint</button>
+<button style="background: #8b5cf6; border: none; color: white; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">↩ Restore</button>
+<button style="background: #334155; border: none; color: #e2e8f0; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">📋 Export Logs</button>
+<button style="background: #334155; border: none; color: #e2e8f0; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.8rem;">🗑 Clear Cache</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>Features of this design:</h3>
+<ul>
+<li><strong>Tab navigation:</strong> Dashboard, Agents, Chat, Knowledge Graph, A2A Requests, Settings</li>
+<li><strong>Status indicators:</strong> Green pulsing dot + border for running, Yellow for idle, Red for error</li>
+<li><strong>Dark mode shown</strong> with toggle for light mode</li>
+<li><strong>Global controls</strong> at bottom: Start/Pause/Stop All, Checkpoint, Restore, Export, Clear</li>
+<li><strong>Knowledge Graph</strong> accessible via its own tab (full window)</li>
+<li><strong>A2A Requests</strong> in separate tab with badge showing pending count</li>
+</ul>
+</div>
