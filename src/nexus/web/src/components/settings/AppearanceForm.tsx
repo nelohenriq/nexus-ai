@@ -1,5 +1,3 @@
-import { Button } from '@/components/common/Button'
-
 interface AppearanceFormProps {
   theme: 'dark' | 'light'
   onThemeChange: (theme: 'dark' | 'light') => void
