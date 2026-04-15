@@ -15,9 +15,17 @@ from nexus.core.agent import Agent, AgentConfig, AgentState
 from nexus.core.tools import create_builtin_tools, ToolPermission
 from nexus.adapters.llm import create_llm_adapter
 from nexus.api.websocket import manager
-
+from nexus.behavior.caveman import CavemanLevel
 
 AGENTS: Dict[str, Agent] = {}
+
+# Global default settings for agents
+_default_agent_settings = {
+    "max_reflection_loops": 0,
+    "reflection_score_threshold": 8.0,
+    "reflection_time_budget_ms": 0.0,
+    "caveman_level": CavemanLevel.LITE.value,
+}
 
 
 class ChatRequest(BaseModel):
@@ -59,6 +67,31 @@ class CreateAgentRequest(BaseModel):
     base_url: Optional[str] = Field(None, description="Base URL for OpenAI-compatible API")
     max_tokens: int = Field(4096, description="Max tokens")
     temperature: float = Field(0.7, description="Temperature")
+    # ReflectionLoop settings
+    max_reflection_loops: Optional[int] = Field(
+        None, description="Max reflection loops (0=disabled)"
+    )
+    reflection_score_threshold: Optional[float] = Field(
+        None, description="Score threshold for convergence"
+    )
+    reflection_time_budget_ms: Optional[float] = Field(
+        None, description="Time budget in ms (0=no limit)"
+    )
+    # CavemanFilter settings
+    caveman_level: Optional[str] = Field(
+        None, description="Caveman compression level (off/lite/full/ultra)"
+    )
+
+
+class AgentSettingsDefaults(BaseModel):
+    """Global default settings for new agents."""
+
+    max_reflection_loops: int = Field(0, description="Max reflection loops (0=disabled)")
+    reflection_score_threshold: float = Field(8.0, description="Score threshold for convergence")
+    reflection_time_budget_ms: float = Field(0.0, description="Time budget in ms (0=no limit)")
+    caveman_level: str = Field(
+        "lite", description="Caveman compression level (off/lite/full/ultra)"
+    )
 
 
 @asynccontextmanager
@@ -98,6 +131,27 @@ async def websocket_agent_stream(websocket: WebSocket, agent_id: str):
         manager.disconnect(websocket, f"agent_{agent_id}")
 
 
+@app.get("/settings/agent-defaults", response_model=AgentSettingsDefaults)
+async def get_agent_defaults():
+    """Get global default settings for new agents."""
+    return AgentSettingsDefaults(
+        max_reflection_loops=_default_agent_settings["max_reflection_loops"],
+        reflection_score_threshold=_default_agent_settings["reflection_score_threshold"],
+        reflection_time_budget_ms=_default_agent_settings["reflection_time_budget_ms"],
+        caveman_level=_default_agent_settings["caveman_level"],
+    )
+
+
+@app.put("/settings/agent-defaults", response_model=AgentSettingsDefaults)
+async def update_agent_defaults(settings: AgentSettingsDefaults):
+    """Update global default settings for new agents."""
+    _default_agent_settings["max_reflection_loops"] = settings.max_reflection_loops
+    _default_agent_settings["reflection_score_threshold"] = settings.reflection_score_threshold
+    _default_agent_settings["reflection_time_budget_ms"] = settings.reflection_time_budget_ms
+    _default_agent_settings["caveman_level"] = settings.caveman_level
+    return settings
+
+
 @app.post("/agents", response_model=AgentStatus)
 async def create_agent(request: CreateAgentRequest):
     """Create a new agent."""
@@ -111,10 +165,31 @@ async def create_agent(request: CreateAgentRequest):
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Failed to create LLM adapter: {e}")
 
+    # Build config, using request values or global defaults
     config = AgentConfig(
         system_prompt=request.system_prompt,
         max_tokens=request.max_tokens,
         temperature=request.temperature,
+        max_reflection_loops=(
+            request.max_reflection_loops
+            if request.max_reflection_loops is not None
+            else _default_agent_settings["max_reflection_loops"]
+        ),
+        reflection_score_threshold=(
+            request.reflection_score_threshold
+            if request.reflection_score_threshold is not None
+            else _default_agent_settings["reflection_score_threshold"]
+        ),
+        reflection_time_budget_ms=(
+            request.reflection_time_budget_ms
+            if request.reflection_time_budget_ms is not None
+            else _default_agent_settings["reflection_time_budget_ms"]
+        ),
+        caveman_level=CavemanLevel(
+            request.caveman_level
+            if request.caveman_level is not None
+            else _default_agent_settings["caveman_level"]
+        ),
     )
 
     agent = Agent(

@@ -18,6 +18,7 @@ from enum import Enum
 from datetime import datetime
 
 from nexus.ports.llm_port import Message, MessageRole, Response, ToolCall
+from nexus.agentic.reflection_loop import ReflectionLoop, ReflectionConfig
 
 logger = logging.getLogger(__name__)
 
@@ -531,6 +532,18 @@ class AgenticEngine:
         self.memory = MemoryConsolidator(llm_port)
         self.protocol = MultiAgentProtocol()
         self.learner = FeedbackLearner(llm_port)
+
+        # ReflectionLoop for self-critique with regeneration
+        # generate_fn: takes prompt string, returns text
+        async def _generate(prompt: str) -> str:
+            response = await self.llm.chat([Message(role=MessageRole.USER, content=prompt)])
+            return response.content if hasattr(response, "content") else str(response)
+
+        self.reflection_loop = ReflectionLoop(
+            generate_fn=_generate,
+            evaluate_fn=self.critic.evaluate,
+            config=ReflectionConfig(max_loops=0),  # Disabled by default
+        )
 
     async def run_autonomous(self, goal: str, max_iterations: int = 20) -> str:
         """Run an autonomous agent to achieve a goal."""

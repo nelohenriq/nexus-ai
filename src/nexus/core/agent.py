@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from nexus.ports.llm_port import Message, MessageRole, ToolCall, ToolResult, Response
+from nexus.behavior.caveman import CavemanLevel
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +33,14 @@ class AgentConfig:
     max_tokens: int = 4096
     temperature: float = 0.7
     continue_on_tool_error: bool = True
+
+    # ReflectionLoop config (Karpathy autoresearch-style self-critique)
+    max_reflection_loops: int = 0  # 0 = disabled
+    reflection_score_threshold: float = 8.0  # Converge if score >= this
+    reflection_time_budget_ms: float = 0.0  # 0 = no budget
+
+    # CavemanFilter config (output compression)
+    caveman_level: CavemanLevel = CavemanLevel.LITE  # Compression level
 
 
 @dataclass
