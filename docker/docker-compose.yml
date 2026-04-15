@@ -1,0 +1,100 @@
+# NEXUS Framework Docker Compose
+# Development and production configurations
+
+version: '3.8'
+
+services:
+  nexus:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: nexus-api
+    ports:
+      - "8000:8000"
+    environment:
+      - NEXUS_ENV=production
+      - NEXUS_LOG_LEVEL=INFO
+      - NEXUS_DATABASE_URL=sqlite:///data/nexus.db
+    volumes:
+      - nexus-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - nexus-network
+
+  nexus-worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: nexus-worker
+    command: ["python", "-m", "nexus.worker"]
+    environment:
+      - NEXUS_ENV=production
+      - NEXUS_LOG_LEVEL=INFO
+      - NEXUS_DATABASE_URL=sqlite:///data/nexus.db
+      - NEXUS_REDIS_URL=redis://redis:6379
+    volumes:
+      - nexus-data:/app/data
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - nexus-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: nexus-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    networks:
+      - nexus-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: nexus-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: unless-stopped
+    networks:
+      - nexus-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: nexus-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - nexus-network
+
+volumes:
+  nexus-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  nexus-network:
+    driver: bridge
