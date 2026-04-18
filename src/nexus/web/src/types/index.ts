@@ -1,5 +1,19 @@
 export type AgentState = 'idle' | 'running' | 'error' | 'paused';
 
+export type Persona = 'developer' | 'operator' | 'monitor' | 'all-purpose';
+
+export interface OnboardingData {
+  persona: Persona | null;
+  apiKeys: {
+    openai?: string;
+    anthropic?: string;
+    nvidia?: string;
+    ollama?: string;
+  };
+  defaultModel: string;
+  completed: boolean;
+}
+
 export interface Agent {
   id: string;
   name: string;

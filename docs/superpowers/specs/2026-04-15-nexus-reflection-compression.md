@@ -24,11 +24,13 @@ Both configurable per-agent via `AgentConfig` and globally via settings. First-l
 
 ## Key Assumptions to Validate
 
-- [ ] `max_reflection_loops=2` is sweet spot — too few = no improvement, too many = token bloat + diminishing returns
-- [ ] Caveman compression doesn't degrade output quality in edge cases (verified via evals)
-- [ ] Per-agent config takes precedence over global default (explicit > implicit)
-- [ ] Output compression applied AFTER final output, doesn't affect agent reasoning tokens
-- [ ] Users understand "reflection loops" via tooltip/explanation in UI
+- [x] `max_reflection_loops=2` is sweet spot for opt-in — too few = no improvement, too many = token bloat
+- [x] Caveman compression doesn't degrade output quality (verified via evals)
+- [x] Per-agent config takes precedence over global default (explicit > implicit)
+- [x] Output compression applied AFTER final output, doesn't affect agent reasoning tokens
+- [x] Users understand "reflection loops" via tooltip/explanation in UI
+- [x] Default is disabled (0 loops) — opt-in feature
+- [x] Token cost is real and transparent — agents with reflection naturally consume more tokens
 
 ---
 
@@ -223,12 +225,12 @@ async def execute_task(self, task: str, ...) -> Response:
 
 | Agent Type | max_reflection_loops | score_threshold |
 |------------|---------------------|-----------------|
-| Research Agent | 2 | 0.7 |
-| Code Assistant | 1 | 0.8 |
-| Summarizer | 1 | 0.6 |
-| Writer | 2 | 0.7 |
-| Data Processor | 1 | 0.75 |
-| All-Purpose Default | 1 | 0.7 |
+| Research Agent | 0 (opt-in) | 0.7 |
+| Code Assistant | 0 (opt-in) | 0.8 |
+| Summarizer | 0 (opt-in) | 0.6 |
+| Writer | 0 (opt-in) | 0.7 |
+| Data Processor | 0 (opt-in) | 0.75 |
+| All-Purpose Default | 0 (disabled) | 0.7 |
 
 ---
 
@@ -465,15 +467,23 @@ def configure_caveman(self, level: str) -> AgentConfig:
 
 @dataclass
 class AgentDefaultsSettings:
-    default_max_reflection_loops: int = 1
+    default_max_reflection_loops: int = 0  # Disabled by default
     default_reflection_threshold: float = 0.7
     default_caveman_level: str = "lite"
 
-    # Per-role defaults
-    research_agent_loops: int = 2
-    code_agent_loops: int = 1
-    writer_agent_loops: int = 2
-    summarizer_agent_loops: int = 1
+    # Per-persona caveman presets (configurable)
+    persona_caveman_presets: Dict[Persona, str] = {
+        "developer": "lite",
+        "operator": "full",
+        "monitor": "full",
+        "all_purpose": "lite",
+    }
+
+    # Per-role defaults (for new agents, can be overridden per-agent)
+    research_agent_loops: int = 0  # Opt-in
+    code_agent_loops: int = 0      # Opt-in
+    writer_agent_loops: int = 0    # Opt-in
+    summarizer_agent_loops: int = 0
 ```
 
 ---
@@ -627,11 +637,11 @@ tests/
 
 ## Open Questions
 
-1. Should reflection iterations be visible in chat history, or only final output?
-2. Should we charge more tokens for agents with high reflection loops (cost transparency)?
-3. Should caveman compression apply to system prompts or just agent output?
-4. Default `max_reflection_loops=1` or `=0` (disabled by default)?
-5. Should we have presets per persona (Developer = lite compression, Monitor = full compression)?
+1. ~~Should reflection iterations be visible in chat history, or only final output?~~ → **Informed, not visible** — User sees indicator that agent uses reflection, but iterations are internal
+2. ~~Should we charge more tokens for agents with high reflection loops (cost transparency)?~~ → **Yes, real token charges** — Higher loops = naturally higher tokens; no artificial pricing
+3. ~~Should caveman compression apply to system prompts or just agent output?~~ → **Agent output only** — System prompts untouched
+4. ~~Default `max_reflection_loops=1` or `=0` (disabled by default)?~~ → **Disabled (0)** — Opt-in feature
+5. ~~Should we have presets per persona (Developer = lite compression, Monitor = full compression)?~~ → **Yes, configurable** — Per-persona caveman presets
 
 ---
 
